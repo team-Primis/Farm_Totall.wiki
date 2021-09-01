@@ -223,4 +223,11 @@ pubic void OnPointerClick(PointEventData eventData){
 }
 ```
 
+## UI 여닫기 관련
+UI를 trigger 시키는 자판기, 보관함, 정산상자에 `DetectPlayer` 스크립트를 추가해서 trigger 시켰다. 유니티 인스펙터 창에서 각자 tag를 적어두고, 규칙에 맞게 UI를 배치한 후 해당 태그를 이용해서 특정 게임 오브젝트를 찾아오는 식으로 구현하였다.
+```
+void Awake(){
+    Gameobject panelToOpen = Gameobject.Find("Canvas2").transform.Find(gameObject.tag+"Panel").gameObject;
+}
+```
 
