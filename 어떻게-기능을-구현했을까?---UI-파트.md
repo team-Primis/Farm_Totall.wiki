@@ -84,7 +84,7 @@ public void RemoveItem(int id){
 (UseItem)
 id, 이름, 아이템, 장착된 아이템 자체(void) 등에 대해 overload 시켜 두었다.
 아이템을 하나 감소시키고, 해당 효과를 캐릭터에 적용하는 식으로 구현하였다.
-```
+```C#
 public void UseItem(Item item){
     if(item.Ename!="empty" && item.count>0 && item.category==Item.Category.Item){
         RemoveItem(item.id);
