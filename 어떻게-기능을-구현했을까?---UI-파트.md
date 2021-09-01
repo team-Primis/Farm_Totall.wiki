@@ -157,4 +157,35 @@ private void Awake(){
 ![image](https://user-images.githubusercontent.com/39826053/131715854-c3710299-6481-4b63-aadb-96d429899561.png)
 
 ##### 아이템 업데이트(AddNewItem)
+특정 아이템을 매개변수로 넣으면, 인벤토리의 빈 공간에 해당 item에 해당하는 그림과 갯수를 UI상에 표시해주는 함수이다.
+매개변수로 받은 아이템과 같은 이름의 아이템을 uiitems 리스트에서 돌아가면서 찾고, 해당 위치의 스크립트의 UpdateItem 함수를 실행시켜주면 된다.
+UIItem의 UpdateItem 함수는, 해당 아이템이 소모품이면 갯수과 그림을, 소모품이 아니면 그림만 표시해주는 함수이다.
 
+```C#
+//UIInventory 함수
+public void UpdateSlot(int slot, Item item){
+    uiitems[slot].UpdateItem(item);
+}
+public void AddNewItem(Item item){
+    UpdateSlot(uiitems.FindIndex(i=>i.item.Ename=="empty"),item);
+}
+
+//UIItem 함수
+private item item;
+public Text ItemCountText;
+
+public void UpdateItem(Item item){
+    this.item = item;
+    if(this.item.Ename!="empty"){
+        spriteImage.sprite = this.item.icon;
+        spriteImage.color = Color.white;
+        ItemCountText.text = this.item.count.ToString();
+        //색깔 투명 관련 함수 생략.
+    }
+    else{
+        spriteImage.color = Color.clear;
+        ItemcountText.color = Color.clear;
+    }
+}
+
+```
