@@ -94,5 +94,35 @@ public void UseItem(Item item){
     }
 }
 ```
+##### 아이템 분리(PutSplitedItem)
+장착된 아이템을 1개 / 나머지로 분리시킨다. 여기서는 살짝 트릭을 사용하였다.
+원래 아이템을 삭제시키고, putInventory의 로직을 사용해서 갯수 1개 줄인 아이템 넣고, 1개짜리 아이템을 넣었다.
+putInventory 함수 자체는 아이디가 같으면 하나로 통합되게 해놓았기 때문에, 별도로 코딩하였다.
+```C#
+public void PutSplitedItem(){
+    if(equipedItem.count<=1) return;
+    if(characterItems.Count >= 12) return ; //최대 인벤토리 크기 초과
+    //기존 아이템 제거
+    characterItems.Remove(equipedItem);
+    inventoryUI.Remove(equipedItem);
 
+    //갯수 하나 적은 아이템 넣기
+    Item itemToAdd = new Item(equipedItem);
+    itemToAdd.count = equipedItem.count-1;
+    characterItems.Add(itemToAdd);
+    inventoryUI.AddNewItem(itemToAdd);
+
+    // 1개짜리 아이템 만들어서 넣기
+    Item itenSplited= new Item(equipedItem);
+    itemToAdd.count = 1;
+    characterItems.Add(itenSplited);
+    inventoryUI.AddNewItem(itenSplited);
+
+    equipedItem = emptyItem; //장착템 초기화
+    clearSlot();  //장착 표시 제거
+    sellingUI.isItemChanged = true;
+
+}
+
+```
 
