@@ -28,7 +28,7 @@ public List<Item> characterItems = new List<Item>();
 ```
 이 `characterItems` 컨테이너에 실제 Item 객체를 넣고 제거하면서 구현하였다.
 ##### 아이템 추가(putInventory)
-아이디 또는 이름 또는 해당 객체를 매개변수로 넣으면 인벤토리의 내부와 외부에 해당 아이템이 추가되도록 구현하였다.
+아이디 또는 이름 또는 해당 객체를 매개변수로 넣으면 인벤토리의 내부와 외부에 해당 아이템이 추가되도록 overloading하여 구현하였다.
 매개변수로 받은 것을 이용해서 데이터베이스에서 Item 객체를 가져온다. 해당 Item이 처음 추가될 땐 `characterItems` 리스트에 새 아이템 추가, 외부 UI에 아이템이 추가되도록 한다. 이미 있는 아이템일 경우, 인벤토리에서 보이는 갯수만 바꿔준다.
 ```C#
 public Item CheckForItem(int id){
@@ -57,7 +57,25 @@ public void putInventory(int id, int plusNum=1){
 }
 
 ```
+##### 아이템 제거(RemoveItem)
+아이템이 하나밖에 없다면 객체 자체를 제거하고, 아이템이 여러개라면 갯수를 하나 줄이고 UI에 반영한다.
+```C#
+public void RemoveItem(int id){
+   Item itemToRemove = CheckForItem(id);
+   if(itemToRemove != null){
+        if(itemToRemove.count == 1){
+            characterItems.Remove(item);
+            inventoryUI.RemoveItem(item);
+            sellingUI.isItemChanged = true;
+        }
+        else{
+            itemToRemove.count--;
+            inventoryUI.UpdateItemNumUI(itemToRemove);
+        }
+    }
+}
 
+```
 
 
 
