@@ -189,3 +189,38 @@ public void UpdateItem(Item item){
 }
 
 ```
+
+##### 아이템 선택 및 위치바꾸기
+(OnPointerClick 내장 이용)
+오른쪽 버튼으로 아이템을 클릭하고 빈공간이나 다른 아이템을 클릭하면 위치 바꾸기, 왼쪽 버튼 클릭 시 아이템이 장착되도록 만들었다. 오른쪽 버튼을 클릭한 상태에서는, 다른 아이템을 클릭하기 전에는 마우스를 따라다니며 드래그 같은 효과를 주도록 하였다. 이 기능은 게임오브젝트 하나(`selectedItem`)에 UIitem + 마우스를 따라다니도록 하는 스크립트를 부착하는 식으로 구현하였다.
+빈 공간이나 다른 아이템을 누르는 경우 `selectedItem` 과 원래 아이템 위치의 item객체가 바뀌도록 해서 구현하였다.
+```C#
+pubic void OnPointerClick(PointEventData eventData){
+    if(eventData.button==PointerEventData.InputButton.Right){
+        if(this.item.Ename!="empty"){ //아이템 있는 칸 누름
+            if(selectedItem.item.Ename!="empty"){
+
+                //특정 아이템을 클릭한 다음(selectedItem이 뭔가 있음) 무언가 있는 칸을 누른다면 둘이 모양 바뀜
+                Item clone = selectedItem.item;
+                selectedItem.UpdateItem(this.item);
+                UpdateItem(clone);
+            }             
+            else{
+                //뭔가 클릭하기 전 아이템이 있는 칸을 누름 > 아이템이 드래그 되도록 바뀜. 원래칸은 빈 칸으로
+                selectedItem.UpdateItem(this.item);
+                UpdateItem(emptyItem);
+            }
+        }
+        //빈공간 누름 + 전에 선택된 아이템 있음 > 선택되었던 아이템이 빈 공간에 채워짐
+        else if (selectedItem.item!=emptyItem){
+             UpdateItem(selectedItem.item);
+             selectedItem.UpdateItem(emptyItem);
+        }
+    }
+    else if(eventData.button==PointerEventData.InputButton.Left){
+        inven.equipedItem = this.item; //아이템을 장착된 아이템으로 변경
+    }
+}
+```
+
+
