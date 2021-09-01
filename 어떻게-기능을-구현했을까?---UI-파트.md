@@ -22,12 +22,14 @@ public class Item{
 
 ## 인벤토리
 외부(인게임 상 보이는 부분 - 유니티 UI )와 내부(실제 아이템 들어있는 공간 )으로 나누어서 구현하였다.
-#### 외부 (inventory 스크립트)
+#### 외부
+(inventory 스크립트)
 ```C#
 public List<Item> characterItems = new List<Item>();
 ```
 이 `characterItems` 컨테이너에 실제 Item 객체를 넣고 제거하면서 구현하였다.
-##### 아이템 추가(putInventory)
+##### 아이템 추가
+(putInventory)
 아이디 또는 이름 또는 해당 객체를 매개변수로 넣으면 인벤토리의 내부와 외부에 해당 아이템이 추가되도록 overloading하여 구현하였다.
 매개변수로 받은 것을 이용해서 데이터베이스에서 Item 객체를 가져온다. 해당 Item이 처음 추가될 땐 `characterItems` 리스트에 새 아이템 추가, 외부 UI에 아이템이 추가되도록 한다. 이미 있는 아이템일 경우, 인벤토리에서 보이는 갯수만 바꿔준다.
 ```C#
@@ -57,7 +59,8 @@ public void putInventory(int id, int plusNum=1){
 }
 
 ```
-##### 아이템 제거(RemoveItem)
+##### 아이템 제거
+(RemoveItem)
 아이템이 하나밖에 없다면 객체 자체를 제거하고, 아이템이 여러개라면 갯수를 하나 줄이고 UI에 반영한다.
 ```C#
 public void RemoveItem(int id){
@@ -77,7 +80,8 @@ public void RemoveItem(int id){
 
 ```
 
-##### 아이템 사용(UseItem)
+##### 아이템 사용
+(UseItem)
 id, 이름, 아이템, 장착된 아이템 자체(void) 등에 대해 overload 시켜 두었다.
 아이템을 하나 감소시키고, 해당 효과를 캐릭터에 적용하는 식으로 구현하였다.
 ```
@@ -94,7 +98,8 @@ public void UseItem(Item item){
     }
 }
 ```
-##### 아이템 분리(PutSplitedItem)
+##### 아이템 분리
+(PutSplitedItem)
 장착된 아이템을 1개 / 나머지로 분리시킨다. 여기서는 살짝 트릭을 사용하였다.
 원래 아이템을 삭제시키고, putInventory의 로직을 사용해서 갯수 1개 줄인 아이템 넣고, 1개짜리 아이템을 넣었다.
 putInventory 함수 자체는 아이디가 같으면 하나로 통합되게 해놓았기 때문에, 별도로 코딩하였다.
@@ -126,7 +131,8 @@ public void PutSplitedItem(){
 
 ```
 
-#### 내부 (UIInventory 스크립트 + UIitem 스크립트)
+#### 내부 
+(UIInventory 스크립트 + UIitem 스크립트)
 ##### inventoryUI의 핵심 기능
 인벤토리 자체를 총괄하는 것이 inventoryUI로, 리스트를 하나 만들어 UIitem 스크립트를 넣어 관리한다. 
 특정 이벤트가 일어났을때, inventoryUI의 list안의 UIitem을 돌면서, 고유 id가 일치하는 것을 찾아 결국 UIitem의 함수가 실행되도록 구현하였다. 해당 오브젝트가 비활성 상태여도 실행되도록 Awake를 이용하였다.
