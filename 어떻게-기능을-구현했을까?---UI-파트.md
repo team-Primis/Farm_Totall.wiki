@@ -131,8 +131,7 @@ public void PutSplitedItem(){
 인벤토리 자체를 총괄하는 것이 inventoryUI로, 리스트를 하나 만들어 UIitem 스크립트를 넣어 관리한다. 
 특정 이벤트가 일어났을때, inventoryUI의 list안의 UIitem을 돌면서, 고유 id가 일치하는 것을 찾아 결국 UIitem의 함수가 실행되도록 구현하였다. 해당 오브젝트가 비활성 상태여도 실행되도록 Awake를 이용하였다.
 패널을 만들어 inventoryUI스크립트를 붙여두었고, gridLayout을 설정해 내부 요소가 붙기 좋도록 구현해 두었다.
-Awake때 해당 문이 실행되어 uiitem이 스크립트로 붙어있는 슬롯의 프리팹이 해당 패널 안에 붙게 되고, uiitem 스크립트는 UIInventory 스크립트의 uiitems 리스트에 들어가게 된다.
-
+Awake때 해당 문이 실행되어 uiitem이 스크립트로 붙어있는 슬롯의 프리팹이 해당 패널 안에 붙게 되고, uiitem 스크립트는 UIInventory 스크립트의 uiitems 리스트에 들어가게 된다.<br>
 ```C#
 public List<UIItem> uiitems = new List<UIItem>();
 
@@ -146,5 +145,10 @@ private void Awake(){
 }
 
 ```
+<**grid layout group 설정한 모습**><br>
+![image](https://user-images.githubusercontent.com/39826053/131715670-b1540063-fc51-477d-aa63-28a01a5a8932.png)
+<**실제 uiitems 가 들어있는 모습**><br>
+![image](https://user-images.githubusercontent.com/39826053/131715854-c3710299-6481-4b63-aadb-96d429899561.png)
+
 ##### 아이템 업데이트(AddNewItem)
 
